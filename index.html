@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gửi em ❤️</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #000;
+        color: white;
+        font-family: "Dancing Script", cursive;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow-x: hidden;
+        overflow-y: auto;
+        text-align: center;
+      }
+
+      .container {
+        position: relative;
+        z-index: 5;
+        width: 90%;
+        max-width: 800px;
+        padding: 20px;
+        margin: auto;
+      }
+
+      /* MÀN HÌNH CHÀO */
+
+      #welcome {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        width: 100%;
+      }
+
+      .welcome-image {
+        display: block;
+        width: 150px;
+        height: 150px;
+        object-fit: contain;
+        border-radius: 15px;
+        filter: drop-shadow(0 0 12px rgba(255, 105, 180, 0.6));
+        animation: appear 1s ease both;
+      }
+
+      .welcome-button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        width: 100%;
+        max-width: 650px;
+        padding: 35px 30px;
+        border: 2px solid #ff69b4;
+        border-radius: 25px;
+        background: linear-gradient(135deg, #ff1493, #8b008b);
+        color: white;
+        font-family: "Dancing Script", cursive;
+        cursor: pointer;
+        text-align: center;
+        box-shadow: 0 0 25px rgba(255, 20, 147, 0.5);
+        transition: 0.4s;
+      }
+
+      .welcome-button:hover {
+        transform: scale(1.04);
+        box-shadow: 0 0 40px #ff1493;
+      }
+
+      .welcome-button span {
+        display: block;
+        width: 100%;
+      }
+
+      .welcome-button span:first-child {
+        font-size: 38px;
+        font-family: "Great Vibes", cursive;
+      }
+
+      .welcome-button span:last-child {
+        font-size: 27px;
+        font-family: "Dancing Script", cursive;
+      }
+
+      /* CÂU HỎI */
+
+      #question {
+        display: none;
+      }
+
+      h1 {
+        font-family: "Great Vibes", cursive;
+        font-size: 55px;
+        color: #ff69b4;
+        text-shadow: 0 0 20px #ff1493;
+        margin-bottom: 40px;
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 35px;
+        min-height: 100px;
+      }
+
+      .answer-button {
+        border: none;
+        border-radius: 15px;
+        padding: 15px 35px;
+        font-family: "Dancing Script", cursive;
+        font-size: 25px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.8s ease;
+      }
+
+      #yes {
+        background: #ff1493;
+        color: white;
+        box-shadow: 0 0 20px #ff1493;
+      }
+
+      #no {
+        background: #555;
+        color: white;
+        box-shadow: 0 0 15px #999;
+      }
+
+      #victoryMessage {
+        display: none;
+        margin-top: 35px;
+        font-family: "Great Vibes", cursive;
+        font-size: 35px;
+        color: #ff69b4;
+        line-height: 1.5;
+      }
+
+      /* KẾT QUẢ */
+
+      .result {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        position: relative;
+        z-index: 5;
+      }
+
+      .result img {
+        display: block;
+        width: clamp(180px, 55vw, 300px);
+        max-height: 300px;
+        object-fit: contain;
+        border-radius: 15px;
+        animation: appear 0.8s ease both;
+      }
+
+      .result-text {
+        font-family: "Great Vibes", cursive;
+        font-size: 48px;
+        line-height: 1.5;
+        color: #ff69b4;
+        text-shadow: 0 0 20px #ff1493;
+        animation: appear 1s ease both;
+      }
+
+      /* TRÌNH PHÁT NHẠC */
+
+      .music-player {
+        width: 100%;
+        max-width: 400px;
+        margin-top: 20px;
+        padding: 15px;
+        border: 1px solid #ff69b4;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #3d0030, #65004f);
+        box-shadow: 0 0 20px rgba(255, 20, 147, 0.5);
+        animation: appear 1s ease both;
+      }
+
+      .music-title {
+        font-family: "Dancing Script", cursive;
+        font-size: 23px;
+        color: #fff;
+        margin-bottom: 12px;
+      }
+
+      .music-player audio {
+        display: block;
+        width: 100%;
+        height: 40px;
+      }
+
+      /* HIỆU ỨNG XUẤT HIỆN */
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(25px) scale(0.85);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      /* BONG BÓNG TRÁI TIM */
+
+      .heart {
+        position: fixed;
+        bottom: -60px;
+        pointer-events: none;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        box-shadow:
+          inset 0 0 10px rgba(255, 255, 255, 0.4),
+          0 0 12px currentColor;
+        animation: fly linear forwards;
+      }
+
+      @keyframes fly {
+        0% {
+          transform: translateY(0) translateX(0) scale(0.6);
+          opacity: 0;
+        }
+
+        10% {
+          opacity: 0.9;
+        }
+
+        50% {
+          transform: translateY(-50vh) translateX(35px) scale(1);
+        }
+
+        100% {
+          transform: translateY(-115vh) translateX(-35px) scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      /* ĐIỆN THOẠI */
+
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 42px;
+        }
+
+        .result-text {
+          font-size: 38px;
+        }
+
+        .buttons {
+          gap: 20px;
+        }
+
+        .answer-button {
+          padding: 12px 25px;
+          font-size: 22px;
+        }
+
+        .welcome-image {
+          width: 120px;
+          height: 120px;
+        }
+
+        .welcome-button {
+          padding: 25px 15px;
+          gap: 15px;
+        }
+
+        .welcome-button span:first-child {
+          font-size: 30px;
+        }
+
+        .welcome-button span:last-child {
+          font-size: 22px;
+        }
+
+        .result img {
+          width: min(65vw, 260px);
+        }
+
+        .music-player {
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- MÀN HÌNH CHÀO -->
+
+      <div id="welcome">
+        <img
+          class="welcome-image"
+          src="./shiba_inu_07.png"
+          alt="Chú chó Shiba chào em"
+        />
+
+        <button type="button" class="welcome-button" onclick="showQuestion()">
+          <span>Anh chào em, Nguyễn Thị Thu</span>
+          <span>Mời em tham gia khảo sát 💌</span>
+        </button>
+      </div>
+
+      <!-- CÂU HỎI -->
+
+      <div id="question">
+        <h1>Em có yêu anh không? ❤️</h1>
+
+        <div class="buttons">
+          <button class="answer-button" id="yes" onclick="sayYes()">
+            Có ❤️
+          </button>
+
+          <button
+            class="answer-button"
+            id="no"
+            onmouseenter="runAway()"
+            onclick="sayNo()"
+          >
+            Không 👎️
+          </button>
+        </div>
+
+        <div id="victoryMessage">
+          Thôi được, em thắng rồi.<br />
+          Em chọn đi 😭
+        </div>
+      </div>
+
+      <!-- KẾT QUẢ KHI CHỌN CÓ -->
+
+      <div id="yesMessage" class="result">
+        <img src="./shiba_inu_12.png" alt="Chú chó Shiba" />
+
+        <div class="result-text">
+          Anh biết mà! ❤️<br />
+          Yêu em nhiều lắm! 😘
+        </div>
+
+        <div class="music-player">
+          <div class="music-title">🎵 I Do - 911 ❤️</div>
+
+          <audio id="yesAudio" controls preload="auto">
+            <source
+              src="./I%20Do%20-%20911%20(Lyrics%20%26%20Vietsub).mp3"
+              type="audio/mpeg"
+            />
+            Trình duyệt không hỗ trợ phát nhạc.
+          </audio>
+        </div>
+      </div>
+
+      <!-- KẾT QUẢ KHI CHỌN KHÔNG -->
+
+      <div id="noMessage" class="result">
+        <img src="./shiba_inu_02.png" alt="Chú chó Shiba" />
+
+        <div class="result-text">Không được nói Không nhé. ❤️</div>
+
+        <div class="music-player">
+          <div class="music-title">🎵 That Girl ❤️</div>
+
+          <audio id="noAudio" controls preload="auto">
+            <source src="./That%20girl.mp3" type="audio/mpeg" />
+            Trình duyệt không hỗ trợ phát nhạc.
+          </audio>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let hoverCount = 0;
+
+      let noScale = 1;
+      let yesScale = 1;
+
+      let heartInterval = null;
+
+      const noButton = document.getElementById("no");
+      const yesButton = document.getElementById("yes");
+
+      /* HIỂN THỊ CÂU HỎI */
+
+      function showQuestion() {
+        document.getElementById("welcome").style.display = "none";
+        document.getElementById("question").style.display = "block";
+      }
+
+      /* HIỆU ỨNG NÚT KHÔNG */
+
+      function runAway() {
+        if (hoverCount >= 5) return;
+
+        hoverCount++;
+
+        if (hoverCount === 5) {
+          noButton.style.position = "relative";
+          noButton.style.left = "auto";
+          noButton.style.top = "auto";
+          noButton.style.transform = "scale(1.5)";
+
+          document.getElementById("victoryMessage").style.display = "block";
+          return;
+        }
+
+        noScale = Math.max(0.08, noScale - 0.12);
+        yesScale = Math.min(2.5, yesScale + 0.2);
+
+        noButton.style.transform = `scale(${noScale})`;
+        yesButton.style.transform = `scale(${yesScale})`;
+
+        noButton.style.position = "fixed";
+
+        const maxX = window.innerWidth - noButton.offsetWidth;
+        const maxY = window.innerHeight - noButton.offsetHeight;
+
+        const randomX = Math.random() * Math.max(0, maxX);
+        const randomY = Math.random() * Math.max(0, maxY);
+
+        noButton.style.left = randomX + "px";
+        noButton.style.top = randomY + "px";
+      }
+
+      /* DỪNG BÀI NHẠC KHÁC NẾU ĐANG PHÁT */
+
+      function stopAllMusic() {
+        const audios = [
+          document.getElementById("yesAudio"),
+          document.getElementById("noAudio"),
+        ];
+
+        audios.forEach((audio) => {
+          audio.pause();
+          audio.currentTime = 0;
+        });
+      }
+
+      /* PHÁT NHẠC */
+
+      function playMusic(audioId) {
+        stopAllMusic();
+
+        const audio = document.getElementById(audioId);
+
+        audio.currentTime = 0;
+
+        audio.play().catch((error) => {
+          console.log("Không thể tự động phát nhạc:", error);
+        });
+      }
+
+      /* KHI CHỌN CÓ */
+
+      function sayYes() {
+        document.getElementById("question").style.display = "none";
+
+        document.getElementById("yesMessage").style.display = "flex";
+
+        playMusic("yesAudio");
+
+        startHearts();
+      }
+
+      /* KHI CHỌN KHÔNG */
+
+      function sayNo() {
+        if (hoverCount < 5) return;
+
+        document.getElementById("question").style.display = "none";
+
+        document.getElementById("victoryMessage").style.display = "none";
+
+        document.getElementById("noMessage").style.display = "flex";
+
+        playMusic("noAudio");
+
+        startHearts();
+      }
+
+      /* TẠO BONG BÓNG TRÁI TIM */
+
+      function createHeart() {
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        const colors = [
+          "#ff1744",
+          "#ff69b4",
+          "#e040fb",
+          "#7c4dff",
+          "#448aff",
+          "#00e5ff",
+          "#ffeb3b",
+          "#ff9100",
+          "#ffffff",
+        ];
+
+        const color = colors[Math.floor(Math.random() * colors.length)];
+
+        const size = Math.random() * 30 + 20;
+        const duration = Math.random() * 5 + 5;
+
+        heart.innerHTML = "♥";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.width = size + "px";
+        heart.style.height = size + "px";
+        heart.style.fontSize = size * 0.65 + "px";
+        heart.style.color = color;
+        heart.style.animationDuration = duration + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, duration * 1000);
+      }
+
+      /* BẮT ĐẦU HIỆU ỨNG TRÁI TIM */
+
+      function startHearts() {
+        if (heartInterval !== null) return;
+
+        for (let i = 0; i < 30; i++) {
+          setTimeout(createHeart, i * 100);
+        }
+
+        heartInterval = setInterval(createHeart, 180);
+      }
+    </script>
+  </body>
+</html>
